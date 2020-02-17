@@ -83,7 +83,9 @@ This generates 20 todos and displays them in a ListView.
 
 ## 3. Create a detail screen to display information about a todo
 
-Now, create the second screen. The title of the screen contains the
+Now, create the new page named ```second_screen.dart```. 
+
+The title of the screen contains the
 title of the todo, and the body of the screen shows the description.
 
 Since the detail screen is a normal `StatelessWidget`,
