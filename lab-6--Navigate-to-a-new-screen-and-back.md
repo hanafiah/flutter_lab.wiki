@@ -37,6 +37,11 @@ class FirstRoute extends StatelessWidget {
     );
   }
 }
+```
+
+create new page and name it ```second_route.dart``` 
+```
+import 'package:flutter/material.dart';
 
 class SecondRoute extends StatelessWidget {
   @override
