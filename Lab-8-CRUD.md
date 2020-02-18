@@ -1,6 +1,5 @@
 ## 1. replace main.dart with the following code
 ```
-import 'package:crud/note_list.dart';
 import 'package:flutter/material.dart';
 
 void main() {
