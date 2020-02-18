@@ -31,17 +31,12 @@ class Note {
   int _priority;
 
   Note(this._title, this._date, this._priority, [this._description]);
-
   Note.withId(this._id, this._title, this._date, this._priority, [this._description]);
 
   int get id => _id;
-
   String get title => _title;
-
   String get description => _description;
-
   int get priority => _priority;
-
   String get date => _date;
 
   set title(String newTitle) {
@@ -65,8 +60,12 @@ class Note {
   set date(String newDate) {
     this._date = newDate;
   }
+}
+```
 
-  // Convert a Note object into a Map object
+### Convert a Note object into a Map object. 
+add the following code inside ```class Note {```
+```
   Map<String, dynamic> toMap() {
 
     var map = Map<String, dynamic>();
@@ -80,8 +79,11 @@ class Note {
 
     return map;
   }
+```
 
-  // Extract a Note object from a Map object
+### Extract a Note object from a Map object
+add the following code inside ```class Note {```
+```
   Note.fromMapObject(Map<String, dynamic> map) {
     this._id = map['id'];
     this._title = map['title'];
@@ -89,16 +91,15 @@ class Note {
     this._priority = map['priority'];
     this._date = map['date'];
   }
-}
 ```
 
 ## 3. create ```utils\database_helper.dart```
 ```
-import 'package:sqflite/sqflite.dart';
+// import 'package:sqflite/sqflite.dart';
 import 'dart:async';
 import 'dart:io';
 import 'package:path_provider/path_provider.dart';
-import 'package:crud/models/note.dart';
+// import 'package:crud/models/note.dart';
 
 class DatabaseHelper {
   static DatabaseHelper _databaseHelper; // Singleton DatabaseHelper
@@ -145,37 +146,7 @@ class DatabaseHelper {
         '$colDescription TEXT, $colPriority INTEGER, $colDate TEXT)');
   }
 
-  // Fetch Operation: Get all note objects from database
-  Future<List<Map<String, dynamic>>> getNoteMapList() async {
-    Database db = await this.database;
-
-//		var result = await db.rawQuery('SELECT * FROM $noteTable order by $colPriority ASC');
-    var result = await db.query(noteTable, orderBy: '$colPriority ASC');
-    return result;
-  }
-
-  // Insert Operation: Insert a Note object to database
-  Future<int> insertNote(Note note) async {
-    Database db = await this.database;
-    var result = await db.insert(noteTable, note.toMap());
-    return result;
-  }
-
-  // Update Operation: Update a Note object and save it to database
-  Future<int> updateNote(Note note) async {
-    var db = await this.database;
-    var result = await db.update(noteTable, note.toMap(),
-        where: '$colId = ?', whereArgs: [note.id]);
-    return result;
-  }
-
-  // Delete Operation: Delete a Note object from database
-  Future<int> deleteNote(int id) async {
-    var db = await this.database;
-    int result =
-        await db.rawDelete('DELETE FROM $noteTable WHERE $colId = $id');
-    return result;
-  }
+  
 
   // Get number of Note objects in database
   Future<int> getCount() async {
@@ -203,6 +174,47 @@ class DatabaseHelper {
 }
 ```
 
+### Fetch Operation: Get all note objects from database
+add the following code inside ```class DatabaseHelper {```
+```
+  Future<List<Map<String, dynamic>>> getNoteMapList() async {
+    Database db = await this.database;
+
+    // var result = await db.rawQuery('SELECT * FROM $noteTable order by $colPriority ASC');
+    var result = await db.query(noteTable, orderBy: '$colPriority ASC');
+    return result;
+  }
+```
+
+### Insert Operation: Insert a Note object to database
+```
+  Future<int> insertNote(Note note) async {
+    Database db = await this.database;
+    var result = await db.insert(noteTable, note.toMap());
+    return result;
+  }
+```
+
+### Update Operation: Update a Note object and save it to database
+```
+  Future<int> updateNote(Note note) async {
+    var db = await this.database;
+    var result = await db.update(noteTable, note.toMap(),
+        where: '$colId = ?', whereArgs: [note.id]);
+    return result;
+  }
+```
+
+### Delete Operation: Delete a Note object from database
+```
+  Future<int> deleteNote(int id) async {
+    var db = await this.database;
+    int result =
+        await db.rawDelete('DELETE FROM $noteTable WHERE $colId = $id');
+    return result;
+  }
+```
+
 ## 4. create note_list.dart
 ```
 import 'dart:async';
@@ -213,14 +225,15 @@ import 'package:crud/note_detail.dart';
 import 'package:sqflite/sqflite.dart';
 
 class NoteList extends StatefulWidget {
-
   @override
   State<StatefulWidget> createState() {
-
     return NoteListState();
   }
 }
+```
 
+### Add NoteListState
+```
 class NoteListState extends State<NoteList> {
 
   DatabaseHelper databaseHelper = DatabaseHelper();
@@ -248,54 +261,13 @@ class NoteListState extends State<NoteList> {
           debugPrint('FAB clicked');
           navigateToDetail(Note('', '', 2), 'Add Note');
         },
-
         tooltip: 'Add Note',
-
         child: Icon(Icons.add),
-
       ),
     );
   }
 
-  ListView getNoteListView() {
-
-    TextStyle titleStyle = Theme.of(context).textTheme.subhead;
-
-    return ListView.builder(
-      itemCount: count,
-      itemBuilder: (BuildContext context, int position) {
-        return Card(
-          color: Colors.white,
-          elevation: 2.0,
-          child: ListTile(
-
-            leading: CircleAvatar(
-              backgroundColor: getPriorityColor(this.noteList[position].priority),
-              child: getPriorityIcon(this.noteList[position].priority),
-            ),
-
-            title: Text(this.noteList[position].title, style: titleStyle,),
-
-            subtitle: Text(this.noteList[position].date),
-
-            trailing: GestureDetector(
-              child: Icon(Icons.delete, color: Colors.grey,),
-              onTap: () {
-                _delete(context, noteList[position]);
-              },
-            ),
-
-
-            onTap: () {
-              debugPrint("ListTile Tapped");
-              navigateToDetail(this.noteList[position],'Edit Note');
-            },
-
-          ),
-        );
-      },
-    );
-  }
+  
 
   // Returns the priority color
   Color getPriorityColor(int priority) {
@@ -367,6 +339,47 @@ class NoteListState extends State<NoteList> {
     });
   }
 }
+```
+
+add ListView getNoteListView into ```class NoteListState```
+```
+ListView getNoteListView() {
+
+    TextStyle titleStyle = Theme.of(context).textTheme.subhead;
+
+    return ListView.builder(
+      itemCount: count,
+      itemBuilder: (BuildContext context, int position) {
+        return Card(
+          color: Colors.white,
+          elevation: 2.0,
+          child: ListTile(
+
+            leading: CircleAvatar(
+              backgroundColor: getPriorityColor(this.noteList[position].priority),
+              child: getPriorityIcon(this.noteList[position].priority),
+            ),
+
+            title: Text(this.noteList[position].title, style: titleStyle,),
+
+            subtitle: Text(this.noteList[position].date),
+
+            trailing: GestureDetector(
+              child: Icon(Icons.delete, color: Colors.grey,),
+              onTap: () {
+                _delete(context, noteList[position]);
+              },
+            ),
+            onTap: () {
+              debugPrint("ListTile Tapped");
+              navigateToDetail(this.noteList[position],'Edit Note');
+            },
+
+          ),
+        );
+      },
+    );
+  }
 ```
 
 ## 5. create ```note_detail.dart```
@@ -592,7 +605,27 @@ class NoteDetailState extends State<NoteDetail> {
     note.description = descriptionController.text;
   }
 
-  // Save data to database
+ 
+
+  
+
+  void _showAlertDialog(String title, String message) {
+
+    AlertDialog alertDialog = AlertDialog(
+      title: Text(title),
+      content: Text(message),
+    );
+    showDialog(
+        context: context,
+        builder: (_) => alertDialog
+    );
+  }
+
+}
+```
+
+### Save data to database
+```
   void _save() async {
 
     moveToLastScreen();
@@ -612,8 +645,10 @@ class NoteDetailState extends State<NoteDetail> {
     }
 
   }
-
-  void _delete() async {
+```
+### delete
+```
+void _delete() async {
 
     moveToLastScreen();
 
@@ -632,20 +667,6 @@ class NoteDetailState extends State<NoteDetail> {
       _showAlertDialog('Status', 'Error Occured while Deleting Note');
     }
   }
-
-  void _showAlertDialog(String title, String message) {
-
-    AlertDialog alertDialog = AlertDialog(
-      title: Text(title),
-      content: Text(message),
-    );
-    showDialog(
-        context: context,
-        builder: (_) => alertDialog
-    );
-  }
-
-}
 ```
 
 ## 7. check your pubspec.yaml and add the following dependencies
