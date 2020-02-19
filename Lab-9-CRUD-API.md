@@ -542,3 +542,13 @@ class _FormAddScreenState extends State<FormAddScreen> {
 ```
 ## 7. change Edit and Delete text into icon
 ![](https://drive.google.com/file/d/11Fhm6BoZesUc0wnZq8r1sRF43PR4SHq-/view?usp=sharing)
+
+## missing navigation?
+```
+Navigator.push(
+        _scaffoldState.currentContext,
+        MaterialPageRoute(builder: (BuildContext context) {
+        return FormAddScreen();
+    }),
+);
+```
